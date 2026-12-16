@@ -4,12 +4,13 @@ version: 0.3.4
 homepage: https://github.com/h65wang/flutter-animated-counter
 
 environment:
-  sdk: ">=3.2.6 <4.0.0"
+  sdk: ">=3.11.0"
   flutter: ">=3.16.9"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 screenshots:
   - description: 'Animated flip counter (decimal)'

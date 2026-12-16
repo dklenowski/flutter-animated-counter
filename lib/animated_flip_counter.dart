@@ -1,7 +1,7 @@
 import 'dart:math' as math;
-import 'dart:ui' show FontFeature;
 
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+
 
 class AnimatedFlipCounter extends StatelessWidget {
   /// The value of this counter.
@@ -90,7 +90,7 @@ class AnimatedFlipCounter extends StatelessWidget {
   final EdgeInsets padding;
 
   const AnimatedFlipCounter({
-    Key? key,
+    super.key,
     required this.value,
     this.duration = const Duration(milliseconds: 300),
     this.negativeSignDuration = const Duration(milliseconds: 150),
@@ -107,8 +107,7 @@ class AnimatedFlipCounter extends StatelessWidget {
     this.mainAxisAlignment = MainAxisAlignment.center,
     this.padding = EdgeInsets.zero,
   })  : assert(fractionDigits >= 0, 'fractionDigits must be non-negative'),
-        assert(wholeDigits >= 0, 'wholeDigits must be non-negative'),
-        super(key: key);
+        assert(wholeDigits >= 0, 'wholeDigits must be non-negative');
 
   @override
   Widget build(BuildContext context) {
@@ -259,7 +258,7 @@ class _SingleDigitFlipCounter extends StatelessWidget {
   final bool visible; // user can choose to hide leading zeroes
 
   const _SingleDigitFlipCounter({
-    Key? key,
+    super.key,
     required this.value,
     required this.duration,
     required this.curve,
@@ -267,7 +266,7 @@ class _SingleDigitFlipCounter extends StatelessWidget {
     required this.color,
     required this.padding,
     this.visible = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -310,13 +309,13 @@ class _SingleDigitFlipCounter extends StatelessWidget {
   }) {
     // Try to avoid using the `Opacity` widget when possible, for performance.
     final Widget child;
-    if (color.opacity == 1) {
+    if (color.a == 1) {
       // If the text style does not involve transparency, we can modify
       // the text color directly.
       child = Text(
         '$digit',
         textAlign: TextAlign.center,
-        style: TextStyle(color: color.withOpacity(opacity.clamp(0, 1))),
+        style: TextStyle(color: color.withValues(alpha: opacity.clamp(0, 1))),
       );
     } else {
       // Otherwise, we have to use the `Opacity` widget (less performant).
